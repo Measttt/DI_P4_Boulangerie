@@ -1,0 +1,47 @@
+name: Blocage technique
+description: Demander de l'aide sur un problème qui bloque le travail
+title: "[Blocage] "
+labels: ["blocage", "help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Pour recevoir une aide rapide, remplissez les quatre parties : le contexte, l'erreur exacte, vos essais et une question précise.
+        Une issue = un seul blocage. N'écrivez jamais de mot de passe.
+
+  - type: textarea
+    id: contexte
+    attributes:
+      label: Contexte
+      description: Ce que vous faites, à quelle étape, sur quel système, et ce qui marchait juste avant.
+      placeholder: "J'installe le projet sur Arch Linux, à l'étape de la base de données. npm install a marché."
+    validations:
+      required: true
+
+  - type: textarea
+    id: erreur
+    attributes:
+      label: Erreur rencontrée
+      description: Le message copié tel quel, sans le reformuler. Il s'affiche dans un bloc de code.
+      placeholder: "failed to connect to the docker API"
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: essais
+    attributes:
+      label: Ce que j'ai déjà essayé
+      description: Une ligne par essai, avec le résultat obtenu.
+      placeholder: "- Relancer la commande : même erreur"
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Question ciblée
+      description: Une seule question précise, à laquelle on peut répondre.
+      placeholder: "Quelle commande permet de vérifier que Docker est démarré ?"
+    validations:
+      required: true
